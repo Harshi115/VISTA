@@ -15,23 +15,30 @@
       $dbname="voice"; 
 
       $conn = new mysqli($host,$dbusername,$dbpassword,$dbname);
-         $sql = "INSERT INTO user(Salutation,Fname,Mname,Lname,Email,UID,Pass)
-         values('$Salutation','$Fname','$Mname','$Lname','$Email','$UID','$encpass')"; 
 
-         if($conn->query($sql))
+      if ($conn->connect_error) {
+          die("Connection failed: " . $conn->connect_error);
+      }
+
+      $stmt = $conn->prepare("INSERT INTO user(Salutation,Fname,Mname,Lname,Email,UID,Pass)
+         VALUES (?,?,?,?,?,?,?)");
+      $stmt->bind_param("sssssss", $Salutation, $Fname, $Mname, $Lname, $Email, $UID, $encpass);
+
+         if($stmt->execute())
          {
             echo "<script>
             alert('Registration successful');
             window.location.href = 'home.html';
             </script>";
-         } 
+         }
          else{
             echo "<script>
             alert('Registration failed: " . $stmt->error . "');
             window.history.back();
             </script>";
-         } 
-            
+         }
+
+         $stmt->close();
          $conn->close();
-       
+
      ?>

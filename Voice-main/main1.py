@@ -1,3 +1,4 @@
+import os
 import speech_recognition as sr
 import pyttsx3
 import webbrowser
@@ -46,11 +47,14 @@ def play_youtube_video(video_name):
 
 
 def get_news():
-    api_key = '077f38eb2eb44c53aed07fa62edbf5e9'  # Replace with your News API key
+    api_key = os.environ.get('NEWS_API_KEY')
+    if not api_key:
+        speak("News API key is not set. Set the NEWS_API_KEY environment variable.")
+        return
     url = f'https://newsapi.org/v2/top-headlines?country=us&apiKey={api_key}'
     response = requests.get(url)
     news = response.json()
-    articles = news['articles']
+    articles = news.get('articles', [])
     if articles:
         for article in articles[:5]:  # Read top 5 news articles
             speak(article['title'])
@@ -76,11 +80,14 @@ def tell_random_fact():
 
 
 def get_weather(city):
-    api_key = '93dda482c9f4e19b3dbe90fa36c0dcf9'  
+    api_key = os.environ.get('OPENWEATHER_API_KEY')
+    if not api_key:
+        speak("Weather API key is not set. Set the OPENWEATHER_API_KEY environment variable.")
+        return
     url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
     response = requests.get(url)
     weather = response.json()
-    if weather['cod'] == 200:
+    if weather.get('cod') == 200:
         temp = weather['main']['temp']
         description = weather['weather'][0]['description']
         speak(f"The current temperature in {city} is {temp} degrees Celsius with {description}.")
