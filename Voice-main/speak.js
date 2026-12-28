@@ -18,8 +18,20 @@ function speak(text) {
 
 
 let speechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
-let recognition = new speechRecognition()
+let recognition = speechRecognition ? new speechRecognition() : null
+let listening = false
 
+function resetListening() {
+    listening = false
+    btn.style.display = "flex"
+    voice.style.display = "none"
+}
+
+function setStatus(text) {
+    content.innerText = text
+}
+
+if (recognition) {
 recognition.onresult = (event) => {
     let currentIndex = event.resultIndex
     let transcript = event.results[currentIndex][0].transcript
@@ -27,18 +39,34 @@ recognition.onresult = (event) => {
     content.innerText = transcript  
     takeCommand(transcript.toLowerCase())
 }
-
+recognition.onerror = (event) => {
+    resetListening()
+    setStatus(event.error === "not-allowed" ? "Microphone access was denied." : "Could not recognize speech. Try again.")
+}
+recognition.onend = resetListening
+} else {
+    setStatus("Voice recognition is not supported in this browser.")
+    btn.disabled = true
+    btn.setAttribute("aria-disabled", "true")
+}
 
 btn.addEventListener("click", () => {
-    recognition.start()
-    btn.style.display = "none"
-    voice.style.display = "block"
+    if (!recognition || listening) return
+    try {
+        recognition.start()
+        listening = true
+        btn.style.display = "none"
+        voice.style.display = "block"
+        setStatus("Listening…")
+    } catch (error) {
+        resetListening()
+        setStatus("Could not start listening. Try again.")
+    }
 })
 
 
 function takeCommand(message) {
-    btn.style.display = "flex"
-    voice.style.display = "none"
+    resetListening()
 
     if (message.toLowerCase().includes("hello") || message.includes("hey")) {
         speak("Hello sir, how can I help you?")

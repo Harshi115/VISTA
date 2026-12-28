@@ -1,7 +1,6 @@
-#VISTA (Voice, Image, Search, Translation Assistant)
+# VISTA (Voice, Image, Search, Translation Assistant)
 
-VISTA is an integrated, web-based assistant designed to provide seamless voice control, image search, and multilingual translation within a single offline-capable platform.
-It ensures accessibility, privacy, and usability in environments with limited or no internet connectivity.
+VISTA is an integrated, web-based assistant designed to provide seamless voice control, image search, and multilingual translation within a single educational prototype. Local phrase translation works without a network; browser speech recognition and external search may require internet access.
 
 🚀 Features
 
@@ -21,7 +20,7 @@ Text Translation
 
 Translate words/phrases across multiple languages (English, Hindi, Tamil, etc.)
 
-Works offline using local JSON or MySQL datasets
+The included translator uses an in-page phrase dictionary.
 
 User Interface
 
@@ -33,7 +32,7 @@ Separate sections for search, translation, and command logs
 
 Offline Functionality
 
-Operates without internet for voice & translation (if local models are installed)
+The phrase translator runs offline; voice recognition and web searches may need internet.
 
 🛠️ Tech Stack
 
@@ -45,7 +44,7 @@ Database: MySQL
 
 Voice Processing: Web Speech API / Python (SpeechRecognition, Pyttsx3, PyAudio)
 
-Translation Data: Local JSON or MySQL
+Translation Data: local JavaScript phrase dictionary
 
 📦 Requirements
 Hardware
@@ -76,21 +75,19 @@ Text Editor: VS Code / Sublime Text
 
 Clone repository
 
-git clone https://github.com/your-repo/vista.git
-cd vista
+git clone https://github.com/Harshi115/VISTA.git
+cd VISTA
 
 
 Set up server
 
 Install WAMP/XAMPP
 
-Place project folder inside htdocs/ (XAMPP) or www/ (WAMP)
+Place the cloned VISTA folder inside htdocs/ (XAMPP) or www/ (WAMP).
 
 Configure database
 
-Import vista.sql (if provided) into MySQL
-
-Update DB credentials in config.php
+The login/register prototype expects a MySQL database named voice and a user table. No SQL schema is bundled; set up a local schema and configure the connection in home.php and signup.php before using those flows. The standalone voice and translator pages can be opened directly without registration. This is an educational prototype; do not use the existing login implementation in production.
 
 Run project
 
@@ -98,11 +95,19 @@ Start Apache & MySQL in XAMPP/WAMP
 
 Open in browser:
 
-http://localhost/vista
+http://localhost/VISTA/Voice-main/index.html
 
 🧪 Testing
 
-Voice Search: Handles valid, invalid, and noisy inputs
+Voice Search: Handles unsupported recognition APIs, permission denial, recognition start failures and the end of listening.
+
+Run the browser-control regression tests with Node.js 18+:
+
+```bash
+node --test tests/speak.test.js
+```
+
+Actual microphone recognition depends on browser support and may require an internet connection. Translation is a limited local phrase dictionary.
 
 Image Search: Supports case-insensitive queries + download option
 
