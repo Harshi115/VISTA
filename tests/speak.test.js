@@ -1,9 +1,9 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const vm = require('node:vm');
-const fs = require('node:fs');
-const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname,'../Voice-main/speak.js'),'utf8');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+
+const source = fs.readFileSync(new URL('../Voice-main/speak.js', import.meta.url),'utf8');
 
 function createPage(Recognition) {
   const nodes = Object.fromEntries(['#btn','#content','#voice'].map(id=>[id,{
@@ -44,3 +44,4 @@ test('recognition start failure restores the control',()=>{
   assert.equal(nodes['#btn'].style.display,'flex');
   assert.match(nodes['#content'].innerText,/could not start/i);
 });
+
