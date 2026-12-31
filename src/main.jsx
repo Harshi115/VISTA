@@ -150,7 +150,6 @@ function App(){
      {history.length?<div className="history">{history.map(h=><div key={h.id}><div><strong>{h.tool}</strong><p>{h.detail}</p></div><time>{h.time}</time></div>)}</div>:<p className="empty">No activity yet.</p>}
     </section>}
    </main>
-   <footer><span>VISTA</span><a target="_blank" rel="noreferrer" href="https://github.com/Harshi115/VISTA">GitHub source ↗</a></footer>
   </div>
  )
 }
